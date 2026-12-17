@@ -299,21 +299,19 @@ a {
 /* Cabecera */
 .head {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 8mm;
-  padding-top: 5mm;
+  gap: 2.6mm;
+  padding-top: 5.5mm;
+  text-align: center;
 }
 
 .head-logo {
-  width: 44mm;
+  width: 76mm;
   height: auto;
-  margin-left: -2.4mm; /* compensa el aire interno del SVG */
 }
 
 .head-for {
-  text-align: right;
-  max-width: 50mm;
   line-height: 1.4;
 }
 
@@ -406,7 +404,7 @@ a {
 
 .media {
   position: relative;
-  aspect-ratio: 2.2 / 1;
+  aspect-ratio: 2.3 / 1;
   background: var(--emeria-black);
 }
 
@@ -811,13 +809,8 @@ a {
   .sheet {
     --pad-x: 20px;
   }
-  .head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-  .head-for {
-    text-align: left;
+  .head-logo {
+    width: min(82mm, 80%);
   }
   .title-mix {
     font-size: 32px;
