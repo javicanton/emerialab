@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Emeria LAB para el personal de UNIR: video-abstract, visualización de datos y otros formatos para dar visibilidad a tu investigación.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex">
+  <title>Emeria LAB × UNIR · Hoja de presentación</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="preload" href="assets/fonts/barlow-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/barlow.css">
+  <link rel="stylesheet" href="briefing.css?v=20261217a">
+</head>
+<body>
+
+  <!-- Barra de pantalla: no se imprime -->
+  <div class="toolbar" role="region" aria-label="Acciones">
+    <a class="toolbar-back" href="index.html">← Volver a la web</a>
+    <p class="toolbar-hint">Para el PDF: <b>Imprimir</b> → destino <b>Guardar como PDF</b>, tamaño A4, márgenes <b>Ninguno</b>.</p>
+    <button class="btn-print" type="button" id="printBtn">Descargar en PDF</button>
+  </div>
+
+  <main class="sheet" id="sheet">
+    <div class="sheet-stripe" aria-hidden="true"></div>
+
+    <!-- Cabecera -->
+    <header class="head">
+      <img class="head-logo" src="assets/brand/emeria-lab-logo-positivo.svg" width="612" height="284" alt="Emeria LAB. Transformamos conocimiento en impacto">
+      <p class="eyebrow head-for">Para compañeros y compañeras de UNIR</p>
+    </header>
+
+    <!-- Titular y entradilla -->
+    <section class="intro">
+      <h1 class="title-mix">Tu investigación, contada para que se <span>entienda</span> <em>(y se vea)</em></h1>
+      <p class="lead">Emeria LAB es el laboratorio de innovación audiovisual de UNIR para la divulgación científica. Nacimos en UNIR TV y trabajamos con método de investigación aplicada: diseñamos, prototipamos y producimos formatos que convierten tu trabajo en contenidos rigurosos, atractivos y medibles.</p>
+    </section>
+
+    <!-- Cuándo te podemos ayudar -->
+    <section class="when" aria-labelledby="when-title">
+      <h2 class="section-title" id="when-title">¿Cuándo te podemos <span>ayudar?</span></h2>
+      <ol class="when-grid">
+        <li><b>01</b><p>Vas a pedir un proyecto y necesitas un plan de difusión creíble.</p></li>
+        <li><b>02</b><p>Acabas de publicar y quieres que tu artículo circule más allá de la revista.</p></li>
+        <li><b>03</b><p>Tienes datos o resultados que cuesta explicar.</p></li>
+        <li><b>04</b><p>Te toca rendir cuentas: memorias, informes de impacto o jornadas.</p></li>
+      </ol>
+    </section>
+
+    <!-- Servicios destacados -->
+    <section class="featured" aria-labelledby="featured-title">
+      <h2 class="section-title" id="featured-title">Algunos servicios <span>destacados</span></h2>
+      <div class="featured-grid">
+
+        <article class="card" id="video-abstract">
+          <div class="media media-video" id="videoSlot">
+            <!-- Pantalla: vídeo insertado o hueco reservado (lo pinta briefing.js) -->
+            <div class="media-screen" id="videoScreen">
+              <div class="video-placeholder">
+                <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 15l14 9-14 9z" fill="currentColor"/></svg>
+                <p>Aquí irá un ejemplo de video-abstract</p>
+              </div>
+            </div>
+            <!-- PDF: código QR (provisional hasta tener el ejemplo) -->
+            <div class="media-print qr-block">
+              <div class="qr" id="videoQr" role="img" aria-label="Código QR del ejemplo de video-abstract"></div>
+              <p><b>Escanea y mira un ejemplo</b><span id="videoQrNote">QR provisional</span></p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="eyebrow">Vídeo</p>
+            <h3>Video-abstract científico</h3>
+            <p>Tu artículo o proyecto en un vídeo de entre 90 segundos y 4 minutos. El guion sigue el esquema problema, método, resultado e impacto, con locución, motion graphics y, si quieres, tu propia voz o imagen. Sirve para redes, la web de la revista, congresos o el entregable de difusión de un proyecto.</p>
+          </div>
+        </article>
+
+        <article class="card" id="visualizacion">
+          <div class="media media-viz">
+            <!-- Pantalla: visualización interactiva insertada -->
+            <div class="media-screen media-scaled">
+              <iframe src="https://javicanton.github.io/steamgraph-cv/?embed=1" title="Ejemplo de visualización: steamgraph de una trayectoria académica" loading="lazy" width="1100" height="500"></iframe>
+              <a class="media-open" href="https://javicanton.github.io/steamgraph-cv/" target="_blank" rel="noopener">Abrir completo ↗</a>
+            </div>
+            <!-- PDF: imagen que enlaza a la versión interactiva -->
+            <a class="media-print viz-link" href="https://javicanton.github.io/steamgraph-cv/">
+              <img src="assets/works/steamgraph-cv.jpg" width="1268" height="614" alt="Steamgraph de una trayectoria académica. Pulsa para abrir la versión interactiva.">
+              <span>Pulsa para abrir la versión interactiva</span>
+            </a>
+          </div>
+          <div class="card-body">
+            <p class="eyebrow">Datos</p>
+            <h3>Visualización de datos a medida del proyecto</h3>
+            <p>Convertimos tus datos en infografías y visualizaciones con la identidad visual de tu proyecto:</p>
+            <ul class="kinds">
+              <li><b>Estáticas</b>, para artículos, informes y pósters.</li>
+              <li><b>Animadas</b>, para vídeo y redes.</li>
+              <li><b>Interactivas</b>, para la web del proyecto.</li>
+            </ul>
+            <p class="note">Lo primero es el rigor: cada gráfico se puede rastrear hasta su fuente.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Otros productos -->
+    <section class="more" aria-labelledby="more-title">
+      <h2 class="section-title" id="more-title">Otros productos que podemos <span>explorar contigo</span></h2>
+      <ul class="chips">
+        <li>Podcast narrativo</li>
+        <li>Píldoras verticales para redes</li>
+        <li>Doblaje y traducción con IA</li>
+        <li>Taller de ideación con tu equipo</li>
+        <li>Explicables interactivos</li>
+        <li>Plan de comunicación de proyecto</li>
+      </ul>
+    </section>
+
+    <!-- Cómo trabajamos -->
+    <section class="how" aria-labelledby="how-title">
+      <h2 class="section-title" id="how-title">Cómo <span>trabajamos</span></h2>
+      <ol class="steps">
+        <li><span class="step-n">1</span><p><b>Nos cuentas</b> tu proyecto en un brief breve.</p></li>
+        <li><span class="step-n">2</span><p><b>Te proponemos</b> el formato que mejor encaja.</p></li>
+        <li><span class="step-n">3</span><p><b>Producimos contigo</b>, con una revisión de rigor.</p></li>
+        <li><span class="step-n">4</span><p><b>Te entregamos</b> las piezas listas para difundir.</p></li>
+      </ol>
+    </section>
+
+    <!-- Pie -->
+    <footer class="foot">
+      <div class="foot-main">
+        <p class="foot-cta"><span>¿Hablamos?</span></p>
+        <p class="foot-contact" id="contactLine">Escríbenos a cualquiera del equipo.</p>
+        <p class="foot-team">Javier Cantón · Inma Berlanga · Isabel de Azcárraga</p>
+      </div>
+      <div class="foot-web">
+        <p>Más información en nuestra web <span class="wip">En construcción</span></p>
+        <a href="https://javicanton.github.io/emerialab/" id="webLink">javicanton.github.io/emerialab</a>
+      </div>
+      <div class="foot-qr">
+        <div class="qr" id="webQr" role="img" aria-label="Código QR de la web de Emeria LAB"></div>
+      </div>
+      <div class="foot-unir">
+        <span>Un proyecto de</span>
+        <img src="assets/brand/unir.png" width="655" height="392" alt="UNIR. La universidad en internet">
+      </div>
+    </footer>
+  </main>
+
+  <script src="assets/vendor/qrcode.js"></script>
+  <script src="briefing.js?v=20261217a"></script>
+</body>
+</html>
