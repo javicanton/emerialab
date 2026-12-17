@@ -11,13 +11,30 @@
   <link rel="preload" href="assets/fonts/barlow-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/barlow.css">
-  <link rel="stylesheet" href="briefing.css?v=20261217a">
+  <link rel="stylesheet" href="briefing.css?v=20261217b">
+  <script>
+    /* Aplica la variante de color antes de pintar: ?color=… o la última elegida. */
+    (function () {
+      var ok = ["campus", "fucsia", "azul", "noche"], t = null;
+      try { t = new URLSearchParams(location.search).get("color"); } catch (e) {}
+      if (ok.indexOf(t) < 0) { try { t = localStorage.getItem("briefing-color"); } catch (e) {} }
+      if (ok.indexOf(t) < 0) t = "campus";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
 </head>
 <body>
 
   <!-- Barra de pantalla: no se imprime -->
   <div class="toolbar" role="region" aria-label="Acciones">
     <a class="toolbar-back" href="index.html">← Volver a la web</a>
+    <div class="themes" role="group" aria-label="Color de la hoja">
+      <span class="themes-label">Color:</span>
+      <button class="theme-btn" type="button" data-theme-choice="campus" aria-pressed="true"><span class="swatch"><i style="background:#ffffff"></i><i style="background:#e01e5d"></i><i style="background:#defa16"></i></span>Campus</button>
+      <button class="theme-btn" type="button" data-theme-choice="fucsia" aria-pressed="false"><span class="swatch"><i style="background:#ffffff"></i><i style="background:#f50152"></i><i style="background:#9e023d"></i></span>Fucsia</button>
+      <button class="theme-btn" type="button" data-theme-choice="azul" aria-pressed="false"><span class="swatch"><i style="background:#ffffff"></i><i style="background:#0d61f2"></i><i style="background:#031330"></i></span>Azul UNIR</button>
+      <button class="theme-btn" type="button" data-theme-choice="noche" aria-pressed="false"><span class="swatch"><i style="background:#000000"></i><i style="background:#defa16"></i><i style="background:#f50152"></i></span>Noche</button>
+    </div>
     <p class="toolbar-hint">Para el PDF: <b>Imprimir</b> → destino <b>Guardar como PDF</b>, tamaño A4, márgenes <b>Ninguno</b>.</p>
     <button class="btn-print" type="button" id="printBtn">Descargar en PDF</button>
   </div>
@@ -27,7 +44,8 @@
 
     <!-- Cabecera -->
     <header class="head">
-      <img class="head-logo" src="assets/brand/emeria-lab-logo-positivo.svg" width="612" height="284" alt="Emeria LAB. Transformamos conocimiento en impacto">
+      <img class="head-logo logo-light" src="assets/brand/emeria-lab-logo-positivo.svg" width="612" height="284" alt="Emeria LAB. Transformamos conocimiento en impacto">
+      <img class="head-logo logo-dark" src="assets/brand/emeria-lab-logo-negativo.svg" width="612" height="284" alt="Emeria LAB. Transformamos conocimiento en impacto">
       <p class="eyebrow head-for">Para compañeros y compañeras de UNIR</p>
     </header>
 
@@ -150,6 +168,6 @@
   </main>
 
   <script src="assets/vendor/qrcode.js"></script>
-  <script src="briefing.js?v=20261217a"></script>
+  <script src="briefing.js?v=20261217b"></script>
 </body>
 </html>

@@ -85,6 +85,27 @@ const BRIEFING = {
     if ("ResizeObserver" in window) new ResizeObserver(fit).observe(box);
   });
 
+  /* Selector de variante de color (solo pantalla; el PDF sale en la elegida). */
+  const root = document.documentElement;
+  const choices = document.querySelectorAll("[data-theme-choice]");
+  function setTheme(t) {
+    root.dataset.theme = t;
+    choices.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.themeChoice === t));
+    });
+    try { localStorage.setItem("briefing-color", t); } catch (e) { /* sin almacenamiento */ }
+    try {
+      const url = new URL(location.href);
+      if (t === "campus") url.searchParams.delete("color");
+      else url.searchParams.set("color", t);
+      history.replaceState(null, "", url);
+    } catch (e) { /* sin history */ }
+  }
+  choices.forEach(function (btn) {
+    btn.addEventListener("click", function () { setTheme(btn.dataset.themeChoice); });
+  });
+  setTheme(root.dataset.theme || "campus");
+
   document.getElementById("printBtn").addEventListener("click", function () {
     window.print();
   });
