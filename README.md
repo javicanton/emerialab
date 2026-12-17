@@ -11,6 +11,7 @@ Web de **Emeria LAB**, laboratorio de innovación audiovisual (Universidad Inter
 | `index.html` | Portada de una sola página: servicios por líneas, formas de contratar, método, trabajos, equipo y contacto |
 | `servicios.html` | Catálogo completo por líneas y diagnóstico de siete preguntas |
 | `formatos.html`, `format.html` | Biblia de formatos audiovisuales (recurso de consulta, enlazado desde el pie) |
+| `briefing.html` | Hoja de presentación A4 para compañeros de UNIR (pantalla interactiva y PDF) |
 
 Es un sitio estático, sin dependencias ni paso de compilación. Para verlo en local:
 
@@ -63,6 +64,15 @@ GitHub Pages no tiene servidor, así que el formulario necesita un destino. En `
 
 - `endpoint`: URL de un servicio de formularios que acepte un POST con JSON (por ejemplo Formspree).
 - `email`: dirección de respaldo. Si no hay `endpoint`, el formulario abre un correo ya redactado dirigido a ella.
+
+### Hoja de presentación (`briefing.html`)
+
+Hoja A4 con el sistema de diseño EmeriaLab × UNIR (variante Campus UNIR). En pantalla inserta el steamgraph y reserva el hueco del ejemplo de video-abstract; al imprimir, el vídeo pasa a un código QR y el steamgraph a una imagen que enlaza a la versión interactiva.
+
+- **PDF**: botón «Descargar en PDF» (o Imprimir) → Guardar como PDF, A4, márgenes Ninguno.
+- **Lo editable** está al principio de `briefing.js`, en `BRIEFING`: la URL de inserción del video-abstract (`video.embed`), adónde lleva su QR (`video.qr`, ahora provisional al showroom), si el QR sigue siendo provisional (`video.qrIsTemporary`) y el correo de contacto (`email`).
+- Los QR se generan en el navegador con `assets/vendor/qrcode.js` (qrcode-generator, MIT).
+- El texto está en `briefing.html` y debe caber en una sola página A4: si se alarga, revisa el PDF.
 
 ## Marca
 
