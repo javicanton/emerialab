@@ -12,7 +12,17 @@
   --emeria-black: #000000;
   --rioja-400: #b4184a;
   --rioja-500: #e01e5d;
+  --rioja-900: #f9d2de;
   --rioja-950: #fce8ee;
+  --emeria-pink-70: #f74d85;
+  --emeria-pink-50: #fa80a9;
+  --emeria-pink-deep: #9e023d;
+  --emeria-olive: #9aa216;
+  --blue-100: #031330;
+  --blue-400: #0a4ec2;
+  --blue-900: #cfdffc;
+  --blue-950: #e7effe;
+  --sky-800: #ace3f6;
   --blue-200: #052761;
   --blue-300: #083a91;
   --blue-500: #0d61f2;
@@ -45,6 +55,16 @@
   --focus-ring: var(--blue-500);
 
   --gradient-lime-pink: linear-gradient(90deg, #defa16, #f50152);
+
+  /* Papeles que cambia cada variante de color (ver «Variantes» al final) */
+  --stripe: var(--gradient-lime-pink);
+  --marker: var(--emeria-lime);
+  --badge-bg: var(--emeria-lime);
+  --badge-ink: var(--emeria-black);
+  --chip-bg: var(--accent-soft);
+  --chip-ink: var(--ink);
+  --foot-mark: var(--emeria-lime);
+  --foot-mark-ink: var(--emeria-black);
 
   --radius-xs: 4px;
   --radius-sm: 8px;
@@ -109,8 +129,9 @@ a {
   top: 0;
   z-index: 5;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 10px 16px;
   max-width: 210mm;
   margin: 0 auto;
   padding: 14px 0;
@@ -132,7 +153,8 @@ a {
 }
 
 .toolbar-hint {
-  flex: 1;
+  order: 4;
+  flex-basis: 100%;
   font-size: 13px;
   line-height: 1.35;
 }
@@ -140,6 +162,11 @@ a {
 .toolbar-hint b {
   font-weight: 600;
   color: var(--ink);
+}
+
+.themes {
+  flex: 1;
+  justify-content: center;
 }
 
 .btn-print {
@@ -161,6 +188,64 @@ a {
   background: var(--brand-hover);
 }
 
+.themes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.themes-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--neutral-300);
+  margin-right: 2px;
+}
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px 0 8px;
+  border: 1px solid var(--neutral-850);
+  border-radius: 999px;
+  background: var(--neutral-1000);
+  color: var(--neutral-100);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  border-color: var(--neutral-500);
+}
+
+.theme-btn[aria-pressed="true"] {
+  border-color: var(--neutral-100);
+  box-shadow: inset 0 0 0 1px var(--neutral-100);
+  font-weight: 700;
+}
+
+.swatch {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(20, 23, 31, 0.15);
+  flex: none;
+}
+
+.swatch i {
+  flex: 1;
+}
+
+.logo-dark {
+  display: none;
+}
+
 /* ── Hoja ──────────────────────────────────────────────────────────── */
 
 .sheet {
@@ -180,7 +265,7 @@ a {
 .sheet-stripe {
   height: 3mm;
   flex: none;
-  background: var(--gradient-lime-pink);
+  background: var(--stripe);
 }
 
 .sheet > section,
@@ -252,7 +337,7 @@ a {
 .title-mix em {
   font-style: normal;
   font-weight: 300;
-  background-image: linear-gradient(var(--highlight), var(--highlight));
+  background-image: linear-gradient(var(--marker), var(--marker));
   background-size: 100% 0.32em;
   background-position: 0 88%;
   background-repeat: no-repeat;
@@ -289,8 +374,8 @@ a {
   line-height: 1;
   padding: 1px 4px 2px;
   margin-bottom: 1.6mm;
-  background: var(--highlight);
-  color: var(--on-highlight);
+  background: var(--badge-bg);
+  color: var(--badge-ink);
 }
 
 .when-grid p {
@@ -471,8 +556,8 @@ a {
 .chips li {
   padding: 1.1mm 3mm 1.3mm;
   border-radius: var(--radius-full);
-  background: var(--accent-soft);
-  color: var(--ink);
+  background: var(--chip-bg);
+  color: var(--chip-ink);
   font-weight: 500;
   font-size: 8.5pt;
   line-height: 1.2;
@@ -537,7 +622,7 @@ a {
   right: 0;
   top: 0;
   height: 1.2mm;
-  background: var(--gradient-lime-pink);
+  background: var(--stripe);
 }
 
 .foot-cta span {
@@ -545,7 +630,7 @@ a {
   font-size: 19pt;
   line-height: 1;
   letter-spacing: -0.4px;
-  background-image: linear-gradient(var(--highlight), var(--highlight));
+  background-image: linear-gradient(var(--foot-mark), var(--foot-mark));
   background-size: 100% 0.14em;
   background-position: 0 100%;
   background-repeat: no-repeat;
@@ -589,8 +674,8 @@ a {
   margin-left: 1.5mm;
   padding: 0.3mm 1.8mm 0.5mm;
   border-radius: var(--radius-full);
-  background: var(--highlight);
-  color: var(--on-highlight);
+  background: var(--foot-mark);
+  color: var(--foot-mark-ink);
   font-weight: 700;
   font-size: 6.5pt;
   letter-spacing: 0.6px;
@@ -627,6 +712,73 @@ a {
   height: auto;
 }
 
+/* ── Variantes de color ─────────────────────────────────────────────
+   campus  Campus UNIR: blanco, acción Rioja, lima como marcador (por defecto)
+   fucsia  Fucsia: el fucsia de EmeriaLab, puente con el Rioja de UNIR, manda
+   azul    Azul UNIR: azul de interacción de UNIR, pie azul noche
+   noche   Noche Emeria: fondo negro y lima, como la web                    */
+
+:root[data-theme="fucsia"] {
+  --brand: var(--emeria-pink);
+  --brand-hover: var(--emeria-pink-deep);
+  --on-brand: var(--neutral-1000);
+  --accent: var(--emeria-pink-deep);
+  --stripe: linear-gradient(90deg, #f50152, #9e023d);
+  --marker: var(--emeria-pink-50);
+  --badge-bg: var(--emeria-pink);
+  --badge-ink: var(--neutral-1000);
+  --chip-bg: var(--rioja-950);
+  --chip-ink: var(--emeria-pink-deep);
+  --surface-primary: #fff5f8;
+  --line: var(--rioja-900);
+  --surface-inverse: linear-gradient(135deg, #f50152, #9e023d);
+}
+
+:root[data-theme="azul"] {
+  --brand: var(--blue-500);
+  --brand-hover: var(--blue-400);
+  --on-brand: var(--neutral-1000);
+  --accent: var(--blue-400);
+  --stripe: linear-gradient(90deg, #0d61f2, #1eb3e6);
+  --marker: var(--sky-800);
+  --badge-bg: var(--blue-500);
+  --badge-ink: var(--neutral-1000);
+  --chip-bg: var(--blue-950);
+  --chip-ink: var(--blue-300);
+  --surface-primary: #f3f7fe;
+  --line: var(--blue-900);
+  --surface-inverse: var(--blue-100);
+}
+
+:root[data-theme="noche"] {
+  --bg-primary: var(--emeria-black);
+  --ink: rgba(255, 255, 255, 0.94);
+  --ink-secondary: rgba(255, 255, 255, 0.74);
+  --ink-subtle: rgba(255, 255, 255, 0.58);
+  --line: rgba(255, 255, 255, 0.16);
+  --surface-primary: rgba(255, 255, 255, 0.07);
+  --brand: var(--emeria-lime);
+  --brand-hover: var(--emeria-olive);
+  --on-brand: var(--emeria-black);
+  --accent: var(--emeria-pink-70);
+  --marker: var(--emeria-pink);
+  --chip-bg: rgba(245, 1, 82, 0.22);
+  --chip-ink: rgba(255, 255, 255, 0.94);
+  --surface-inverse: #141414;
+}
+
+:root[data-theme="noche"] .logo-light {
+  display: none;
+}
+
+:root[data-theme="noche"] .logo-dark {
+  display: block;
+}
+
+:root[data-theme="noche"] .media-viz {
+  border-bottom-color: transparent;
+}
+
 /* ── Pantallas estrechas: la hoja fluye ────────────────────────────── */
 
 @media screen and (max-width: 820px) {
@@ -640,6 +792,14 @@ a {
   }
   .toolbar-back {
     margin-right: auto;
+  }
+  .themes {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+  .theme-btn {
+    padding-right: 10px;
   }
   .sheet {
     width: auto;
