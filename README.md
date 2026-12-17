@@ -69,7 +69,7 @@ GitHub Pages no tiene servidor, así que el formulario necesita un destino. En `
 
 Hoja A4 con el sistema de diseño EmeriaLab × UNIR (variante Campus UNIR). En pantalla inserta el steamgraph y reserva el hueco del ejemplo de video-abstract; al imprimir, el vídeo pasa a un código QR y el steamgraph a una imagen que enlaza a la versión interactiva.
 
-- **Color**: selector de cuatro variantes arriba (Campus, Fucsia, Azul UNIR y Noche). Se recuerda la última elegida y se puede enlazar una concreta con `?color=fucsia`, `?color=azul` o `?color=noche`. El PDF sale en la variante elegida.
+- **Color**: selector de cinco variantes arriba (Campus, Fucsia, Azul UNIR, Noche y Turquesa). Se recuerda la última elegida y se puede enlazar una concreta con `?color=fucsia`, `?color=azul`, `?color=noche` o `?color=turquesa`. El PDF sale en la variante elegida.
 - **PDF**: botón «Descargar en PDF» (o Imprimir) → Guardar como PDF, A4, márgenes Ninguno.
 - **Lo editable** está al principio de `briefing.js`, en `BRIEFING`: la URL de inserción del video-abstract (`video.embed`), adónde lleva su QR (`video.qr`, ahora provisional al showroom), si el QR sigue siendo provisional (`video.qrIsTemporary`) y el correo de contacto (`email`).
 - Los QR se generan en el navegador con `assets/vendor/qrcode.js` (qrcode-generator, MIT).

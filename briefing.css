@@ -65,6 +65,9 @@
   --chip-ink: var(--ink);
   --foot-mark: var(--emeria-lime);
   --foot-mark-ink: var(--emeria-black);
+  --video-bg: radial-gradient(120% 90% at 100% 100%, rgba(245, 1, 82, 0.55), transparent 60%),
+    radial-gradient(90% 80% at 0% 0%, rgba(222, 250, 22, 0.28), transparent 55%),
+    #000000;
 
   --radius-xs: 4px;
   --radius-sm: 8px;
@@ -470,9 +473,7 @@ a {
   text-align: center;
   color: var(--neutral-1000);
   background:
-    radial-gradient(120% 90% at 100% 100%, rgba(245, 1, 82, 0.55), transparent 60%),
-    radial-gradient(90% 80% at 0% 0%, rgba(222, 250, 22, 0.28), transparent 55%),
-    var(--emeria-black);
+    var(--video-bg);
 }
 
 .video-placeholder svg {
@@ -714,7 +715,8 @@ a {
    campus  Campus UNIR: blanco, acción Rioja, lima como marcador (por defecto)
    fucsia  Fucsia: el fucsia de EmeriaLab, puente con el Rioja de UNIR, manda
    azul    Azul UNIR: azul de interacción de UNIR, pie azul noche
-   noche   Noche Emeria: fondo negro y lima, como la web                    */
+   noche   Noche Emeria: fondo negro y lima, como la web
+   turquesa  Turquesa: fondo azul, turquesa y orquídea (logo «recuadro orquídea») */
 
 :root[data-theme="fucsia"] {
   --brand: var(--emeria-pink);
@@ -765,15 +767,44 @@ a {
   --surface-inverse: #141414;
 }
 
-:root[data-theme="noche"] .logo-light {
+:root[data-theme="turquesa"] {
+  --bg-primary: #1c3db5;
+  --ink: #ffffff;
+  --ink-secondary: rgba(255, 255, 255, 0.84);
+  --ink-subtle: rgba(255, 255, 255, 0.68);
+  --line: rgba(255, 255, 255, 0.22);
+  --surface-primary: rgba(255, 255, 255, 0.08);
+  --brand: #c81ad0;
+  --brand-hover: #a414ab;
+  --on-brand: #ffffff;
+  --accent: #5ae9c8;
+  --stripe: linear-gradient(90deg, #5ae9c8, #c81ad0);
+  --marker: #c81ad0;
+  --badge-bg: #5ae9c8;
+  --badge-ink: #1c3db5;
+  --chip-bg: rgba(90, 233, 200, 0.18);
+  --chip-ink: #ffffff;
+  --surface-inverse: #132a80;
+  --foot-mark: #5ae9c8;
+  --foot-mark-ink: #1c3db5;
+  --video-bg: radial-gradient(120% 90% at 100% 100%, rgba(200, 26, 208, 0.6), transparent 60%),
+    radial-gradient(90% 80% at 0% 0%, rgba(90, 233, 200, 0.35), transparent 55%),
+    #0d1f66;
+}
+
+/* Logo: versión para fondo claro o para fondo oscuro */
+:root[data-theme="noche"] .logo-light,
+:root[data-theme="turquesa"] .logo-light {
   display: none;
 }
 
-:root[data-theme="noche"] .logo-dark {
+:root[data-theme="noche"] .logo-dark,
+:root[data-theme="turquesa"] .logo-dark {
   display: block;
 }
 
-:root[data-theme="noche"] .media-viz {
+:root[data-theme="noche"] .media-viz,
+:root[data-theme="turquesa"] .media-viz {
   border-bottom-color: transparent;
 }
 
@@ -887,7 +918,7 @@ a {
 
   /* Video-abstract: QR */
   .media-video {
-    background: var(--emeria-black);
+    background: transparent;
   }
   .qr-block {
     position: absolute;
@@ -898,9 +929,7 @@ a {
     padding: 5mm;
     color: var(--neutral-1000);
     background:
-      radial-gradient(120% 90% at 100% 100%, rgba(245, 1, 82, 0.55), transparent 60%),
-      radial-gradient(90% 80% at 0% 0%, rgba(222, 250, 22, 0.28), transparent 55%),
-      var(--emeria-black);
+      var(--video-bg);
   }
   .qr-block .qr {
     width: 30mm;
@@ -921,8 +950,8 @@ a {
     align-self: flex-start;
     padding: 0.3mm 1.8mm 0.5mm;
     border-radius: var(--radius-full);
-    background: var(--highlight);
-    color: var(--on-highlight);
+    background: var(--foot-mark);
+    color: var(--foot-mark-ink);
     font-weight: 700;
     font-size: 6.5pt;
     letter-spacing: 0.6px;
